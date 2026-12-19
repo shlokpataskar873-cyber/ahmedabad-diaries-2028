@@ -1,0 +1,137 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+.login-page {
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.60),
+            rgba(0, 0, 0, 0.75)
+        ),
+        url("../images/ahmedabad.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 650px;
+
+    text-align: center;
+
+    padding: 50px 35px;
+
+    background: rgba(0, 0, 0, 0.35);
+
+    border: 1px solid rgba(214, 173, 97, 0.55);
+    border-radius: 12px;
+
+    backdrop-filter: blur(3px);
+}
+
+.small-heading {
+    color: #e2c17f;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: clamp(38px, 8vw, 75px);
+    letter-spacing: 5px;
+    font-weight: 800;
+}
+
+h2 {
+    color: #e2c17f;
+    font-size: clamp(22px, 5vw, 35px);
+    letter-spacing: 8px;
+    margin-top: 12px;
+}
+
+.description {
+    color: #eeeeee;
+    font-size: 15px;
+    line-height: 1.8;
+    letter-spacing: 1px;
+    margin: 28px 0 35px;
+}
+
+form {
+    width: 100%;
+    max-width: 380px;
+    margin: auto;
+    text-align: center;
+}
+
+label {
+    display: block;
+    color: #e2c17f;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid #d6ad61;
+    border-radius: 5px;
+
+    color: white;
+    font-size: 15px;
+    text-align: center;
+}
+
+input::placeholder {
+    color: #dddddd;
+}
+
+button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 18px;
+
+    background: #d6ad61;
+    color: #151515;
+
+    border: none;
+    border-radius: 5px;
+
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+}
+
+button:hover {
+    background: #f0cf91;
+}
+
+.footer-text {
+    color: #cccccc;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 35px;
+}
