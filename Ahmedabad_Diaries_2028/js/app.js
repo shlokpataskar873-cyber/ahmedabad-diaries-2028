@@ -1,6 +1,7 @@
 
 const SCRIPT_URL =
-"https://script.google.com/macros/s/AKfycbyRGE8iHO3YUPGIPgKDx5m1Ag5xj7en0px3Vz6AZ6XUgCqjy2z1Uv0CsNthGCVTPkz/exec";
+"https://script.google.com/macros/s/AKfycbyRGE8iHO3YUPGIPgKDx5m1Ag5xj7en0px3Vz6AZ6XUgCqjy2qz1Uv0CsNthGCVTPkz/exec";
+
 
 const CATEGORIES = [
     "Photos", "Videos", "Portraits",
