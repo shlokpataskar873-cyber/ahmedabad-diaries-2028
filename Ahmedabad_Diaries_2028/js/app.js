@@ -1,106 +1,36 @@
 
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyRGE8iHO3YUPGIPgKDx5m1Ag5xj7en0px3Vz6AZ6XUgCqjy2qz1Uv0CsNthGCVTPkz/exec";
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbyRGE8iHO3YUPGIPgKDx5m1Ag5xj7en0px3Vz6AZ6XUgCqjy2z1Uv0CsNthGCVTPkz/exec";
 
 const CATEGORIES = [
-    "Photos",
-    "Videos",
-    "Portraits",
-    "Day 01",
-    "Day 02",
-    "Day 03",
-    "Day 04",
-    "Day 05",
-    "Day 06"
+    "Photos", "Videos", "Portraits",
+    "Day 01", "Day 02", "Day 03",
+    "Day 04", "Day 05", "Day 06"
 ];
 
-const loginForm = document.getElementById("loginForm");
-const passwordInput = document.getElementById("password");
-const loginMessage = document.getElementById("loginMessage");
+const SECTION_IDS = {
+    "Photos": "photos",
+    "Videos": "videos",
+    "Portraits": "portraits",
+    "Day 01": "day1",
+    "Day 02": "day2",
+    "Day 03": "day3",
+    "Day 04": "day4",
+    "Day 05": "day5",
+    "Day 06": "day6"
+};
 
-let sitePassword = "";
+let sitePassword = sessionStorage.getItem("sitePassword") || "";
+let adminPassword = "";
 
-// Create gallery container
-const gallery = document.createElement("div");
-gallery.id = "photoGallery";
-gallery.style.display = "none";
-
-loginForm.insertAdjacentElement("afterend", gallery);
-
-// Create navigation
-function createGallery() {
-    gallery.innerHTML = `
-        <div style="max-width:1100px;margin:30px auto;padding:20px;">
-
-            <h1 style="text-align:center;">
-                Ahmedabad Diaries 2028
-            </h1>
-
-            <p style="text-align:center;">
-                Your Picnic Memories
-            </p>
-
-            <div id="categoryButtons"
-                style="display:flex;flex-wrap:wrap;
-                justify-content:center;gap:10px;
-                margin:25px 0;">
-            </div>
-
-            <h2 id="categoryTitle" style="text-align:center;">
-                Photos
-            </h2>
-
-            <p id="galleryMessage"
-                style="text-align:center;">
-            </p>
-
-            <div id="photoGrid"
-                style="display:grid;
-                grid-template-columns:
-                repeat(auto-fit,minmax(220px,1fr));
-                gap:15px;">
-            </div>
-
-        </div>
-    `;
-
-    const buttons = document.getElementById("categoryButtons");
-
-    CATEGORIES.forEach(category => {
-
-        const button = document.createElement("button");
-
-        button.textContent = category;
-
-        button.style.cssText = `
-            padding:12px 20px;
-            border:none;
-            border-radius:6px;
-            background:#222;
-            color:white;
-            cursor:pointer;
-            font-size:14px;
-        `;
-
-        button.addEventListener("click", () => {
-            loadCategory(category);
-        });
-
-        buttons.appendChild(button);
-    });
-
-    loadCategory("Photos");
-}
-
-// Connect with Google Apps Script
+// Send requests to Google Apps Script
 async function sendRequest(data) {
 
     const response = await fetch(SCRIPT_URL, {
         method: "POST",
-
         headers: {
             "Content-Type": "text/plain;charset=utf-8"
         },
-
         body: JSON.stringify(data)
     });
 
@@ -111,65 +41,172 @@ async function sendRequest(data) {
     return await response.json();
 }
 
-// Login
-loginForm.addEventListener("submit", async function(event) {
+// LOGIN PAGE
+const loginForm = document.getElementById("loginForm");
+
+if (loginForm) {
+
+    loginForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const password = document.getElementById("password").value.trim();
+        const message = document.getElementById("loginMessage");
+
+        message.textContent = "Verifying password...";
+
+        try {
+
+            const result = await sendRequest({
+                action: "list",
+                category: "Photos",
+                password: password
+            });
+
+            if (!result.success) {
+                message.textContent = result.message;
+                return;
+            }
+
+            sitePassword = password;
+            sessionStorage.setItem("sitePassword", password);
+
+            window.location.href = "home.html";
+
+        } catch (error) {
+
+            message.textContent =
+                "Unable to connect. Please try again.";
+
+            console.error(error);
+        }
+    });
+}
+
+// HOME PAGE
+if (document.getElementById("uploadForm")) {
+
+    if (!sitePassword) {
+        window.location.replace("index.html");
+    } else {
+        initializeHome();
+    }
+}
+
+async function initializeHome() {
+
+    await Promise.all(
+        CATEGORIES.map(category => loadCategory(category))
+    );
+
+    document.getElementById("uploadForm")
+        .addEventListener("submit", uploadFiles);
+
+    document.getElementById("adminUnlock")
+        .addEventListener("click", unlockAdmin);
+}
+
+// UPLOAD MULTIPLE FILES
+async function uploadFiles(event) {
 
     event.preventDefault();
 
-    sitePassword = passwordInput.value.trim();
+    const category = document.getElementById("category").value;
+    const input = document.getElementById("files");
+    const message = document.getElementById("uploadMessage");
+    const button = event.submitter ||
+        document.querySelector("#uploadForm button[type='submit']");
 
-    if (!sitePassword) {
-        loginMessage.textContent = "Please enter the password.";
+    const files = Array.from(input.files);
+
+    if (!category || files.length === 0) {
+        message.textContent = "Select a category and files.";
         return;
     }
 
-    loginMessage.textContent = "Verifying password...";
+    button.disabled = true;
 
-    try {
+    let successful = 0;
+    let failed = 0;
 
-        // Verify password through the Photos folder
-        const result = await sendRequest({
-            action: "list",
-            category: "Photos",
-            password: sitePassword
-        });
+    for (const file of files) {
 
-        if (!result.success) {
-            loginMessage.textContent = result.message;
-            sitePassword = "";
-            return;
+        if (
+            !file.type.startsWith("image/") &&
+            !file.type.startsWith("video/")
+        ) {
+            failed++;
+            continue;
         }
 
-        // Successful login
-        loginMessage.textContent = "";
+        if (file.size > 10 * 1024 * 1024) {
+            failed++;
+            continue;
+        }
 
-        loginForm.style.display = "none";
+        message.textContent =
+            "Uploading " + (successful + failed + 1) +
+            " of " + files.length + "...";
 
-        createGallery();
+        try {
 
-        gallery.style.display = "block";
+            const base64 = await new Promise((resolve, reject) => {
 
-    } catch (error) {
+                const reader = new FileReader();
 
-        loginMessage.textContent =
-            "Unable to connect. Please try again.";
+                reader.onload = () =>
+                    resolve(reader.result.split(",")[1]);
 
-        console.error(error);
+                reader.onerror = () =>
+                    reject(new Error("File reading failed."));
+
+                reader.readAsDataURL(file);
+            });
+
+            const result = await sendRequest({
+                action: "upload",
+                password: sitePassword,
+                category: category,
+                fileName: file.name,
+                mimeType: file.type,
+                base64: base64
+            });
+
+            if (result.success) {
+                successful++;
+            } else {
+                failed++;
+            }
+
+        } catch (error) {
+
+            failed++;
+            console.error(error);
+        }
     }
-});
 
-// Load selected folder
+    message.textContent =
+        successful + " uploaded successfully. " +
+        failed + " failed.";
+
+    button.disabled = false;
+    input.value = "";
+
+    await loadCategory(category);
+}
+
+// LOAD CATEGORY
 async function loadCategory(category) {
 
-    const photoGrid = document.getElementById("photoGrid");
-    const categoryTitle = document.getElementById("categoryTitle");
-    const galleryMessage = document.getElementById("galleryMessage");
+    const section = document.getElementById(
+        SECTION_IDS[category]
+    );
 
-    categoryTitle.textContent = category;
+    if (!section) return;
 
-    photoGrid.innerHTML = "";
+    const grid = section.querySelector(".memory-grid");
 
-    galleryMessage.textContent = "Loading photos...";
+    grid.innerHTML = "Loading memories...";
 
     try {
 
@@ -180,31 +217,26 @@ async function loadCategory(category) {
         });
 
         if (!result.success) {
-            galleryMessage.textContent = result.message;
+            grid.textContent = result.message;
             return;
         }
+
+        grid.innerHTML = "";
 
         const files = result.files || [];
 
         if (files.length === 0) {
-            galleryMessage.textContent =
-                "No photos available in this folder yet.";
+            grid.textContent = "No memories uploaded yet.";
             return;
         }
-
-        galleryMessage.textContent =
-            files.length + " files found";
 
         files.forEach(file => {
 
             const card = document.createElement("div");
 
-            card.style.cssText = `
-                background:#f5f5f5;
-                border-radius:10px;
-                overflow:hidden;
-                padding:10px;
-            `;
+            card.style.cssText =
+                "background:#f5f5f5;padding:12px;" +
+                "border-radius:10px;margin:10px;";
 
             if (file.mimeType.startsWith("image/")) {
 
@@ -214,126 +246,145 @@ async function loadCategory(category) {
                 image.alt = file.name;
                 image.loading = "lazy";
 
-                image.style.cssText = `
-                    width:100%;
-                    height:220px;
-                    object-fit:cover;
-                    border-radius:7px;
-                    cursor:pointer;
-                `;
-
-                image.addEventListener("click", () => {
-                    openPhoto(file.url, file.name);
-                });
+                image.style.cssText =
+                    "width:100%;height:220px;" +
+                    "object-fit:cover;border-radius:7px;";
 
                 card.appendChild(image);
 
             } else if (file.mimeType.startsWith("video/")) {
 
-                const videoLabel = document.createElement("div");
+                const video = document.createElement("iframe");
 
-                videoLabel.textContent = "VIDEO";
+                video.src =
+                    "https://drive.google.com/file/d/" +
+                    encodeURIComponent(file.id) + "/preview";
 
-                videoLabel.style.cssText = `
-                    height:220px;
-                    display:flex;
-                    align-items:center;
-                    justify-content:center;
-                    background:#222;
-                    color:white;
-                    font-size:22px;
-                    border-radius:7px;
-                `;
+                video.title = file.name;
+                video.allow = "autoplay";
 
-                card.appendChild(videoLabel);
+                video.style.cssText =
+                    "width:100%;height:220px;border:0;";
 
-            } else {
-
-                const fileLabel = document.createElement("div");
-
-                fileLabel.textContent = "FILE";
-
-                card.appendChild(fileLabel);
+                card.appendChild(video);
             }
 
             const name = document.createElement("p");
-
             name.textContent = file.name;
-
-            name.style.cssText = `
-                font-size:13px;
-                color:#333;
-                overflow-wrap:anywhere;
-            `;
 
             card.appendChild(name);
 
-            photoGrid.appendChild(card);
+            const download = document.createElement("a");
+
+            download.href =
+                "https://drive.google.com/uc?export=download&id=" +
+                encodeURIComponent(file.id);
+
+            download.textContent = "Download";
+            download.target = "_blank";
+            download.rel = "noopener";
+
+            card.appendChild(download);
+
+            // Only show delete control after admin verification
+            if (adminPassword) {
+
+                const deleteButton = document.createElement("button");
+
+                deleteButton.textContent = "Delete";
+                deleteButton.style.cssText =
+                    "display:block;margin-top:10px;padding:8px;" +
+                    "background:#a22;color:white;border:0;" +
+                    "border-radius:5px;cursor:pointer;";
+
+                deleteButton.addEventListener("click", () =>
+                    deleteFile(category, file.id)
+                );
+
+                card.appendChild(deleteButton);
+            }
+
+            grid.appendChild(card);
         });
 
     } catch (error) {
 
-        galleryMessage.textContent =
-            "Unable to load files. Please try again.";
-
+        grid.textContent = "Unable to load memories.";
         console.error(error);
     }
 }
 
-// Full-screen photo viewer
-function openPhoto(url, name) {
+// ADMIN VERIFICATION
+async function unlockAdmin() {
 
-    const overlay = document.createElement("div");
+    const enteredPassword =
+        document.getElementById("adminPassword").value;
 
-    overlay.style.cssText = `
-        position:fixed;
-        inset:0;
-        background:rgba(0,0,0,0.95);
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        z-index:9999;
-        padding:20px;
-    `;
+    const message = document.getElementById("adminMessage");
 
-    const image = document.createElement("img");
+    message.textContent = "Checking admin password...";
 
-    image.src = url;
-    image.alt = name;
+    try {
 
-    image.style.cssText = `
-        max-width:100%;
-        max-height:85vh;
-        object-fit:contain;
-    `;
+        const result = await sendRequest({
+            action: "verifyAdmin",
+            adminPassword: enteredPassword
+        });
 
-    const close = document.createElement("button");
-
-    close.textContent = "✕";
-
-    close.style.cssText = `
-        position:absolute;
-        top:20px;
-        right:20px;
-        padding:12px 16px;
-        border:none;
-        border-radius:5px;
-        cursor:pointer;
-        font-size:18px;
-    `;
-
-    close.addEventListener("click", () => {
-        overlay.remove();
-    });
-
-    overlay.addEventListener("click", event => {
-        if (event.target === overlay) {
-            overlay.remove();
+        if (!result.success) {
+            message.textContent = result.message;
+            adminPassword = "";
+            return;
         }
-    });
 
-    overlay.appendChild(image);
-    overlay.appendChild(close);
+        adminPassword = enteredPassword;
 
-    document.body.appendChild(overlay);
+        message.textContent = "Admin access granted.";
+
+        await Promise.all(
+            CATEGORIES.map(category => loadCategory(category))
+        );
+
+    } catch (error) {
+
+        message.textContent = "Unable to verify admin access.";
+        console.error(error);
+    }
+}
+
+// DELETE FILE - ADMIN ONLY
+async function deleteFile(category, fileId) {
+
+    if (!adminPassword) {
+        alert("Admin access required.");
+        return;
+    }
+
+    if (!confirm("Are you sure you want to delete this file?")) {
+        return;
+    }
+
+    try {
+
+        const result = await sendRequest({
+            action: "delete",
+            adminPassword: adminPassword,
+            category: category,
+            fileId: fileId
+        });
+
+        if (!result.success) {
+            alert(result.message);
+            return;
+        }
+
+        alert("File deleted successfully.");
+
+        await loadCategory(category);
+
+    } catch (error) {
+
+        alert("Unable to delete file.");
+        console.error(error);
+    }
 }
