@@ -3,9 +3,15 @@ const SCRIPT_URL =
 "https://script.google.com/macros/s/AKfycbyRGE8iHO3YUPGIPgKDx5m1Ag5xj7en0px3Vz6AZ6XUgCqjy2qz1Uv0CsNthGCVTPkz/exec";
 
 const CATEGORIES = [
-    "Photos", "Videos", "Portraits",
-    "Day 01", "Day 02", "Day 03",
-    "Day 04", "Day 05", "Day 06"
+    "Photos",
+    "Videos",
+    "Portraits",
+    "Day 01",
+    "Day 02",
+    "Day 03",
+    "Day 04",
+    "Day 05",
+    "Day 06"
 ];
 
 const SECTION_IDS = {
@@ -20,68 +26,50 @@ const SECTION_IDS = {
     "Day 06": "day6"
 };
 
-let sitePassword = sessionStorage.getItem("sitePassword") || "";
+let sitePassword =
+    sessionStorage.getItem("sitePassword") || "";
 
-// Communicate with Google Apps Script through Cloudflare Worker.
+// CONNECT DIRECTLY TO GOOGLE APPS SCRIPT
 function sendRequest(data) {
     return new Promise((resolve, reject) => {
-        const requestId =
-            "request_" + Date.now() + "_" +
+        const callbackName =
+            "galleryCallback_" +
+            Date.now() + "_" +
             Math.random().toString(36).slice(2);
 
-        const frame = document.createElement("iframe");
-        frame.name = requestId;
-        frame.style.display = "none";
+        const script = document.createElement("script");
 
-        const form = document.createElement("form");
-        form.method = "POST";
-        form.action = "https://ahmedabad-diaries-bridge.shlokpataskar873.workers.dev/";
-        form.target = requestId;
-        form.style.display = "none";
+        const params = new URLSearchParams({
+            callback: callbackName,
+            password: data.password,
+            category: data.category
+        });
 
-        const idInput = document.createElement("input");
-        idInput.type = "hidden";
-        idInput.name = "requestId";
-        idInput.value = requestId;
+        let timeout;
 
-        const payloadInput = document.createElement("input");
-        payloadInput.type = "hidden";
-        payloadInput.name = "payload";
-        payloadInput.value = JSON.stringify(data);
-
-        form.appendChild(idInput);
-        form.appendChild(payloadInput);
-
-        function cleanup() {
-            window.removeEventListener("message", receiveMessage);
-            form.remove();
-            frame.remove();
-        }
-
-        function receiveMessage(event) {
-            if (
-                event.source !== frame.contentWindow ||
-                !event.data ||
-                event.data.requestId !== requestId
-            ) {
-                return;
-            }
-
+        window[callbackName] = function(result) {
             clearTimeout(timeout);
-            cleanup();
-            resolve(event.data.data);
-        }
+            delete window[callbackName];
+            script.remove();
+            resolve(result);
+        };
 
-        window.addEventListener("message", receiveMessage);
+        script.onerror = function() {
+            clearTimeout(timeout);
+            delete window[callbackName];
+            script.remove();
+            reject(new Error("Unable to connect to Google Apps Script."));
+        };
 
-        const timeout = setTimeout(() => {
-            cleanup();
+        timeout = setTimeout(() => {
+            delete window[callbackName];
+            script.remove();
             reject(new Error("Server connection timed out."));
         }, 30000);
 
-        document.body.appendChild(frame);
-        document.body.appendChild(form);
-        form.submit();
+        script.src = SCRIPT_URL + "?" + params.toString();
+
+        document.body.appendChild(script);
     });
 }
 
@@ -95,12 +83,13 @@ if (loginForm) {
         const password =
             document.getElementById("password").value.trim();
 
-        const message = document.getElementById("loginMessage");
+        const message =
+            document.getElementById("loginMessage");
+
         message.textContent = "Verifying password...";
 
         try {
             const result = await sendRequest({
-                action: "list",
                 category: "Photos",
                 password: password
             });
@@ -111,11 +100,13 @@ if (loginForm) {
             }
 
             sessionStorage.setItem("sitePassword", password);
+
             window.location.href = "home.html";
 
         } catch (error) {
             message.textContent =
                 "Unable to connect. Please try again.";
+
             console.error(error);
         }
     });
@@ -130,13 +121,16 @@ if (isHomePage) {
     if (!sitePassword) {
         window.location.replace("index.html");
     } else {
-        CATEGORIES.forEach(category => loadCategory(category));
+        CATEGORIES.forEach(category => {
+            loadCategory(category);
+        });
     }
 }
 
-// LOAD CATEGORY
+// LOAD EACH CATEGORY
 async function loadCategory(category) {
-    const section = document.getElementById(SECTION_IDS[category]);
+    const section =
+        document.getElementById(SECTION_IDS[category]);
 
     if (!section) return;
 
@@ -148,7 +142,6 @@ async function loadCategory(category) {
 
     try {
         const result = await sendRequest({
-            action: "list",
             category: category,
             password: sitePassword
         });
@@ -174,7 +167,10 @@ async function loadCategory(category) {
                 "background:#f5f5f5;padding:12px;" +
                 "border-radius:10px;margin:10px;";
 
-            if (file.mimeType.startsWith("image/")) {
+            if (
+                file.mimeType &&
+                file.mimeType.startsWith("image/")
+            ) {
                 const image = document.createElement("img");
 
                 image.src = file.url;
@@ -187,42 +183,40 @@ async function loadCategory(category) {
 
                 card.appendChild(image);
 
-            } else if (file.mimeType.startsWith("video/")) {
+            } else if (
+                file.mimeType &&
+                file.mimeType.startsWith("video/")
+            ) {
                 const video = document.createElement("iframe");
 
                 video.src =
                     "https://drive.google.com/file/d/" +
-                    encodeURIComponent(file.id) + "/preview";
+                    encodeURIComponent(file.id) +
+                    "/preview";
 
                 video.title = file.name;
-                video.allow = "autoplay";
+                video.allow = "autoplay; fullscreen";
 
                 video.style.cssText =
                     "width:100%;height:220px;border:0;";
 
                 card.appendChild(video);
+
+            } else {
+                return;
             }
 
             const name = document.createElement("p");
             name.textContent = file.name;
+
             card.appendChild(name);
-
-            const download = document.createElement("a");
-
-            download.href =
-                "https://drive.google.com/uc?export=download&id=" +
-                encodeURIComponent(file.id);
-
-            download.textContent = "Download";
-            download.target = "_blank";
-            download.rel = "noopener";
-
-            card.appendChild(download);
             grid.appendChild(card);
         });
 
     } catch (error) {
-        grid.textContent = "Unable to load memories. Please try again.";
+        grid.textContent =
+            "Unable to load memories. Please try again.";
+
         console.error(error);
     }
 }
