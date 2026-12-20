@@ -1,9 +1,4 @@
 
-/* =================================
-   AHMEDABAD DIARIES 2028
-   HOME PAGE STYLING
-================================= */
-
 * {
     margin: 0;
     padding: 0;
@@ -15,251 +10,150 @@ html {
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #101010;
-    color: #ffffff;
+    font-family: Arial, sans-serif;
+    color: white;
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(8, 15, 25, 0.78),
+                        rgba(8, 15, 25, 0.88)),
+        url("../images/ahmedabad.jpg") center center / cover fixed;
 }
 
-/* NAVIGATION BAR */
-
-.navbar {
-    width: 100%;
-    height: 75px;
-    padding: 0 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background-color: #111111;
-    border-bottom: 1px solid #333333;
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    color: #ffffff;
-}
-
-.logo span {
-    color: #d6a84f;
-}
-
-.upload-btn {
-    text-decoration: none;
-    color: #111111;
-    background-color: #d6a84f;
-    padding: 12px 25px;
-    border-radius: 4px;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    transition: 0.3s;
-}
-
-.upload-btn:hover {
-    background-color: #ffffff;
-}
-
-/* HERO SECTION */
+/* TOP HEADING */
 
 .hero {
-    min-height: 570px;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     text-align: center;
-
-    background-image:
-        linear-gradient(
-            rgba(0, 0, 0, 0.55),
-            rgba(0, 0, 0, 0.75)
-        ),
-        url("../images/ahmedabad.jpg");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    padding: 75px 20px 55px;
 }
 
-.hero-content {
-    padding: 30px;
-}
-
-.hero-content p:first-child {
-    color: #e0bd79;
-    font-size: 13px;
-    letter-spacing: 4px;
-    margin-bottom: 25px;
+.top-label {
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 22px;
+    color: #f4c76b;
 }
 
 .hero h1 {
-    font-size: clamp(55px, 10vw, 110px);
+    font-size: clamp(32px, 6vw, 65px);
+    letter-spacing: 4px;
     font-weight: 800;
-    letter-spacing: 8px;
 }
 
 .hero h2 {
-    color: #d6a84f;
-    font-size: clamp(25px, 5vw, 48px);
-    letter-spacing: 7px;
+    font-size: 55px;
+    color: #f4c76b;
+    letter-spacing: 8px;
     margin-top: 5px;
 }
 
 .tagline {
-    font-size: 16px;
-    color: #eeeeee;
-    line-height: 1.8;
-    margin-top: 25px;
+    margin-top: 18px;
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: #e0e0e0;
 }
 
-/* MAIN CONTAINER */
+/* MAIN CONTENT */
 
 .container {
-    width: 84%;
-    max-width: 1200px;
+    width: 90%;
+    max-width: 1150px;
     margin: auto;
-    padding: 65px 0;
+    padding-bottom: 70px;
 }
 
-.section-title {
+.section-heading {
     text-align: center;
-    font-size: 25px;
-    letter-spacing: 3px;
-    margin-bottom: 35px;
-    color: #d6a84f;
+    margin: 25px 0 35px;
 }
 
-/* CATEGORY CARDS */
-
-.categories {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-    margin-bottom: 85px;
+.section-heading h2,
+.days-heading h2 {
+    font-size: 27px;
+    margin-bottom: 10px;
 }
 
-.category {
-    min-height: 150px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-
-    text-decoration: none;
-    color: #ffffff;
-    background-color: #1b1b1b;
-    border: 1px solid #333333;
-    border-radius: 8px;
-
-    font-size: 15px;
-    font-weight: bold;
-    letter-spacing: 2px;
-
-    transition: 0.3s;
-}
-
-.category span {
-    font-size: 35px;
-    color: #d6a84f;
-}
-
-.category:hover {
-    transform: translateY(-7px);
-    border-color: #d6a84f;
-    background-color: #252525;
-}
-
-/* SIX DAYS SECTION */
-
-.days {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 12px;
-    margin-bottom: 85px;
-}
-
-.days a {
-    padding: 22px 8px;
-    text-align: center;
-    text-decoration: none;
-
-    color: #ffffff;
-    background-color: #1b1b1b;
-    border: 1px solid #383838;
-    border-radius: 5px;
-
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 1px;
-
-    transition: 0.3s;
-}
-
-.days a:hover {
-    background-color: #d6a84f;
-    color: #111111;
-    border-color: #d6a84f;
-}
-
-/* UPLOAD SECTION */
-
-.upload-section {
-    background-color: #1b1b1b;
-    border: 1px solid #333333;
-    border-radius: 8px;
-    padding: 45px;
-    max-width: 750px;
-    margin: 0 auto 85px;
-}
-
-.upload-section h2 {
-    color: #d6a84f;
-    text-align: center;
-    letter-spacing: 3px;
-    margin-bottom: 15px;
-}
-
-.upload-section > p {
-    text-align: center;
-    color: #aaaaaa;
-    margin-bottom: 30px;
-}
-
-#uploadForm {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-#uploadForm label {
-    color: #dddddd;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-#uploadForm select,
-#uploadForm input {
-    width: 100%;
-    padding: 14px;
-    background-color: #101010;
-    border: 1px solid #444444;
-    border-radius: 4px;
-    color: #ffffff;
+.section-heading p {
+    color: #d6d6d6;
     font-size: 14px;
 }
 
-#uploadForm button {
-    padding: 15px;
-    margin-top: 10px;
-    border: none;
-    border-radius: 4px;
+/* THREE MAIN BLOCKS */
 
-    background-color: #d6a84f;
-    color: #111111;
+.main-categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
 
+.category-card {
+    position: relative;
+    min-height: 220px;
+    padding: 30px 15px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 16px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    transition: 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-7px);
+    background: rgba(255,255,255,0.22);
+    border-color: #f4c76b;
+}
+
+.card-number {
+    position: absolute;
+    top: 15px;
+    left: 18px;
+    font-size: 12px;
+    color: #f4c76b;
+    letter-spacing: 2px;
+}
+
+.card-icon {
+    font-size: 42px;
+}
+
+.card-title {
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.card-description {
+    font-size: 13px;
+    color: #dddddd;
+}
+
+/* DAY BLOCKS */
+
+.days-heading {
+    text-align: center;
+    margin: 65px 0 25px;
+}
+
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+}
+
+.day-card {
+    padding: 23px 8px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.13);
+    backdrop-filter: blur(10px);
+    color: white;
     font-size: 14px;
     font-weight: bold;
     letter-spacing: 1px;
@@ -267,113 +161,94 @@ body {
     transition: 0.3s;
 }
 
-#uploadForm button:hover {
-    background-color: #ffffff;
+.day-card:hover {
+    background: #e8b84f;
+    color: #17202b;
+    transform: translateY(-4px);
 }
 
-#uploadMessage {
-    text-align: center;
-    color: #d6a84f;
-}
+/* GALLERY */
 
-/* GALLERY SECTIONS */
-
-.gallery-sections > div {
-    min-height: 130px;
+.gallery-section {
+    margin-top: 55px;
     padding: 30px;
-    margin-bottom: 20px;
-
-    background-color: #1b1b1b;
-    border: 1px solid #333333;
-    border-radius: 6px;
+    border-radius: 15px;
+    background: rgba(10, 15, 25, 0.82);
+    backdrop-filter: blur(12px);
+    scroll-margin-top: 25px;
 }
 
-.gallery-sections h2 {
-    color: #d6a84f;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
+.gallery-section[hidden] {
+    display: none;
 }
 
-.gallery-sections p {
-    color: #aaaaaa;
+.gallery-section h2 {
+    font-size: 27px;
+    margin-bottom: 25px;
+    color: #f4c76b;
+    border-bottom: 1px solid rgba(255,255,255,0.25);
+    padding-bottom: 15px;
+}
+
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    color: #dddddd;
 }
 
 /* FOOTER */
 
 footer {
-    padding: 35px 15px;
     text-align: center;
-    background-color: #080808;
-    border-top: 1px solid #333333;
+    padding: 30px 15px;
+    background: rgba(0,0,0,0.55);
+}
 
-    color: #d6a84f;
-    font-size: 14px;
-    font-weight: bold;
-    letter-spacing: 2px;
+footer h3 {
+    color: #f4c76b;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
 }
 
 footer p {
-    color: #888888;
-    font-size: 12px;
-    font-weight: normal;
-    margin-top: 12px;
-    letter-spacing: 1px;
+    font-size: 13px;
+    color: #cccccc;
 }
 
-/* MOBILE RESPONSIVE DESIGN */
+/* MOBILE RESPONSIVENESS */
 
-@media (max-width: 768px) {
+@media (max-width: 750px) {
 
-    .navbar {
-        padding: 0 5%;
-        height: 65px;
+    .main-categories {
+        grid-template-columns: 1fr;
+    }
+
+    .category-card {
+        min-height: 160px;
+    }
+
+    .days-grid {
+        grid-template-columns: repeat(3, 1fr);
     }
 
     .hero {
-        min-height: 450px;
+        padding-top: 55px;
     }
 
     .hero h1 {
-        letter-spacing: 4px;
-    }
-
-    .hero h2 {
-        letter-spacing: 3px;
-    }
-
-    .hero-content p:first-child {
         letter-spacing: 2px;
-        line-height: 1.7;
     }
 
-    .container {
-        width: 90%;
-        padding: 45px 0;
-    }
-
-    .categories {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .days {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .upload-section {
-        padding: 25px 18px;
+    .gallery-section {
+        padding: 20px;
     }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 420px) {
 
-    .logo {
-        font-size: 20px;
-    }
-
-    .upload-btn {
-        padding: 10px 15px;
-        font-size: 11px;
+    .days-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
 }
