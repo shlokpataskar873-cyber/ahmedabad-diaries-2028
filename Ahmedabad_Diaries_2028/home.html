@@ -3,190 +3,189 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Ahmedabad Diaries 2028 | Memories</title>
+    <title>Ahmedabad Diaries 2028</title>
 
     <link rel="stylesheet" href="css/home.css">
-
 </head>
 
 <body>
 
-    <!-- HERO SECTION -->
-
     <header class="hero">
-
-        <div class="hero-content">
-
-            <p>THE JOURNEY OF BATCH 2028</p>
-
-            <h1>AHMEDABAD DIARIES</h1>
-
-            <h2>2028</h2>
-
-            <p>
-                Six Days. One Journey. A Lifetime of Memories.
-            </p>
-
-        </div>
-
+        <p class="top-label">THE JOURNEY OF BATCH 2028</p>
+        <h1>AHMEDABAD DIARIES</h1>
+        <h2>2028</h2>
+        <p class="tagline">
+            Six Days. One Journey. A Lifetime of Memories.
+        </p>
     </header>
-
-
-    <!-- MAIN CONTENT -->
 
     <main class="container">
 
-        <section class="intro">
+        <div class="section-heading">
+            <h2>Explore Our Memories</h2>
+            <p>Select a collection to relive the journey.</p>
+        </div>
 
-            <h2>Our Memories</h2>
+        <!-- MAIN THREE BLOCKS -->
 
-            <p>
-                Every picture tells a story.
-                Every video brings back a memory.
-                Welcome to our Ahmedabad journey.
-            </p>
+        <div class="main-categories">
 
-        </section>
+            <button class="category-card photos-card"
+                    data-target="photos">
+                <span class="card-number">01</span>
+                <span class="card-icon">📸</span>
+                <span class="card-title">PHOTOS</span>
+                <span class="card-description">Our captured moments</span>
+            </button>
 
+            <button class="category-card videos-card"
+                    data-target="videos">
+                <span class="card-number">02</span>
+                <span class="card-icon">🎬</span>
+                <span class="card-title">VIDEOS</span>
+                <span class="card-description">Moments in motion</span>
+            </button>
 
-        <!-- PHOTOS -->
+            <button class="category-card portraits-card"
+                    data-target="portraits">
+                <span class="card-number">03</span>
+                <span class="card-icon">🖼️</span>
+                <span class="card-title">PORTRAITS</span>
+                <span class="card-description">Faces of our journey</span>
+            </button>
 
-        <section id="photos" class="gallery-section">
+        </div>
 
-            <h2>Photos</h2>
+        <!-- SIX DAY BLOCKS -->
 
-            <div class="memory-grid">
-                Loading memories...
-            </div>
+        <div class="days-heading">
+            <h2>Our Six-Day Journey</h2>
+        </div>
 
-        </section>
+        <div class="days-grid">
 
+            <button class="day-card" data-target="day1">
+                DAY 01
+            </button>
 
-        <!-- VIDEOS -->
+            <button class="day-card" data-target="day2">
+                DAY 02
+            </button>
 
-        <section id="videos" class="gallery-section">
+            <button class="day-card" data-target="day3">
+                DAY 03
+            </button>
 
-            <h2>Videos</h2>
+            <button class="day-card" data-target="day4">
+                DAY 04
+            </button>
 
-            <div class="memory-grid">
-                Loading memories...
-            </div>
+            <button class="day-card" data-target="day5">
+                DAY 05
+            </button>
 
-        </section>
+            <button class="day-card" data-target="day6">
+                DAY 06
+            </button>
 
+        </div>
 
-        <!-- PORTRAITS -->
+        <!-- GALLERIES: HIDDEN UNTIL A BLOCK IS CLICKED -->
 
-        <section id="portraits" class="gallery-section">
+        <div id="gallery-area">
 
-            <h2>Portraits</h2>
+            <section id="photos" class="gallery-section" hidden>
+                <h2>Photos</h2>
+                <div class="memory-grid">Loading memories...</div>
+            </section>
 
-            <div class="memory-grid">
-                Loading memories...
-            </div>
+            <section id="videos" class="gallery-section" hidden>
+                <h2>Videos</h2>
+                <div class="memory-grid">Loading memories...</div>
+            </section>
 
-        </section>
+            <section id="portraits" class="gallery-section" hidden>
+                <h2>Portraits</h2>
+                <div class="memory-grid">Loading memories...</div>
+            </section>
 
+            <section id="day1" class="gallery-section" hidden>
+                <h2>Day 01</h2>
+                <div class="memory-grid">Loading memories...</div>
+            </section>
 
-        <!-- DAY 01 -->
+            <section id="day2" class="gallery-section" hidden>
+                <h2>Day 02</h2>
+                <div class="memory-grid">Loading memories...</div>
+            </section>
 
-        <section id="day1" class="gallery-section">
+            <section id="day3" class="gallery-section" hidden>
+                <h2>Day 03</h2>
+                <div class="memory-grid">Loading memories...</div>
+            </section>
 
-            <h2>Day 01</h2>
+            <section id="day4" class="gallery-section" hidden>
+                <h2>Day 04</h2>
+                <div class="memory-grid">Loading memories...</div>
+            </section>
 
-            <div class="memory-grid">
-                Loading memories...
-            </div>
+            <section id="day5" class="gallery-section" hidden>
+                <h2>Day 05</h2>
+                <div class="memory-grid">Loading memories...</div>
+            </section>
 
-        </section>
+            <section id="day6" class="gallery-section" hidden>
+                <h2>Day 06</h2>
+                <div class="memory-grid">Loading memories...</div>
+            </section>
 
-
-        <!-- DAY 02 -->
-
-        <section id="day2" class="gallery-section">
-
-            <h2>Day 02</h2>
-
-            <div class="memory-grid">
-                Loading memories...
-            </div>
-
-        </section>
-
-
-        <!-- DAY 03 -->
-
-        <section id="day3" class="gallery-section">
-
-            <h2>Day 03</h2>
-
-            <div class="memory-grid">
-                Loading memories...
-            </div>
-
-        </section>
-
-
-        <!-- DAY 04 -->
-
-        <section id="day4" class="gallery-section">
-
-            <h2>Day 04</h2>
-
-            <div class="memory-grid">
-                Loading memories...
-            </div>
-
-        </section>
-
-
-        <!-- DAY 05 -->
-
-        <section id="day5" class="gallery-section">
-
-            <h2>Day 05</h2>
-
-            <div class="memory-grid">
-                Loading memories...
-            </div>
-
-        </section>
-
-
-        <!-- DAY 06 -->
-
-        <section id="day6" class="gallery-section">
-
-            <h2>Day 06</h2>
-
-            <div class="memory-grid">
-                Loading memories...
-            </div>
-
-        </section>
+        </div>
 
     </main>
 
-
-    <!-- FOOTER -->
-
     <footer>
-
-        <p>AHMEDABAD DIARIES 2028</p>
-
+        <h3>AHMEDABAD DIARIES 2028</h3>
         <p>Made with memories, for memories.</p>
-
     </footer>
 
+    <script>
+        const categoryButtons =
+            document.querySelectorAll("[data-target]");
+
+        const gallerySections =
+            document.querySelectorAll(".gallery-section");
+
+        categoryButtons.forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                const targetId = button.dataset.target;
+
+                gallerySections.forEach(section => {
+                    section.hidden = true;
+                });
+
+                const selectedGallery =
+                    document.getElementById(targetId);
+
+                if (selectedGallery) {
+                    selectedGallery.hidden = false;
+
+                    selectedGallery.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+                }
+
+            });
+
+        });
+    </script>
 
     <script src="js/app.js"></script>
 
 </body>
-
 </html>
