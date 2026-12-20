@@ -3,189 +3,148 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Ahmedabad Diaries 2028</title>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Ahmedabad Diaries 2028 | Memories</title>
 
     <link rel="stylesheet" href="css/home.css">
+
 </head>
 
 <body>
 
-    <header class="navbar">
-
-        <div class="logo">AD <span>2028</span></div>
-
-        <a href="#upload" class="upload-btn">
-            + UPLOAD
-        </a>
-
-    </header>
-
-    <section class="hero">
+    <header class="hero">
 
         <div class="hero-content">
 
-            <p>OUR CLASS • OUR JOURNEY • OUR MEMORIES</p>
+            <p>THE JOURNEY OF BATCH 2028</p>
 
-            <h1>AHMEDABAD</h1>
+            <h1>AHMEDABAD DIARIES</h1>
 
-            <h2>DIARIES 2028</h2>
+            <h2>2028</h2>
 
-            <p class="tagline">
-                Six Days. One Journey.
-                A Lifetime of Memories.
-            </p>
+            <p>Six Days. One Journey. A Lifetime of Memories.</p>
 
         </div>
 
-    </section>
+    </header>
 
     <main class="container">
 
-        <h2 class="section-title">EXPLORE MEMORIES</h2>
+        <section class="intro">
 
-        <section class="categories">
-
-            <a href="#photos" class="category">PHOTOS</a>
-            <a href="#videos" class="category">VIDEOS</a>
-            <a href="#portraits" class="category">PORTRAITS</a>
-
-        </section>
-
-        <h2 class="section-title">THE SIX DAYS</h2>
-
-        <section class="days">
-
-            <a href="#day1">DAY 01</a>
-            <a href="#day2">DAY 02</a>
-            <a href="#day3">DAY 03</a>
-            <a href="#day4">DAY 04</a>
-            <a href="#day5">DAY 05</a>
-            <a href="#day6">DAY 06</a>
-
-        </section>
-
-        <section id="upload" class="upload-section">
-
-            <h2>UPLOAD MEMORIES</h2>
+            <h2>Our Memories</h2>
 
             <p>
-                Add your favourite moments to our collection.
+                Every picture tells a story.
+                Every video brings back a memory.
+                Welcome to our Ahmedabad journey.
             </p>
 
-            <form id="uploadForm">
-
-                <label for="category">SELECT CATEGORY</label>
-
-                <select id="category" required>
-                    <option value="">Choose a category</option>
-                    <option>Photos</option>
-                    <option>Videos</option>
-                    <option>Portraits</option>
-                    <option>Day 01</option>
-                    <option>Day 02</option>
-                    <option>Day 03</option>
-                    <option>Day 04</option>
-                    <option>Day 05</option>
-                    <option>Day 06</option>
-                </select>
-
-                <label for="files">SELECT YOUR FILES</label>
-
-                <input
-                    type="file"
-                    id="files"
-                    multiple
-                    accept="image/*,video/*"
-                    required
-                >
-
-                <button type="submit">
-                    UPLOAD MEMORIES
-                </button>
-
-                <p id="uploadMessage"></p>
-
-            </form>
-
         </section>
 
-        <section class="gallery-sections">
+        <section id="photos" class="gallery-section">
 
-            <div id="photos">
-                <h2>PHOTOS</h2>
-                <div class="memory-grid"></div>
-            </div>
+            <h2>Photos</h2>
 
-            <div id="videos">
-                <h2>VIDEOS</h2>
-                <div class="memory-grid"></div>
-            </div>
-
-            <div id="portraits">
-                <h2>PORTRAITS</h2>
-                <div class="memory-grid"></div>
-            </div>
-
-            <div id="day1">
-                <h2>DAY 01</h2>
-                <div class="memory-grid"></div>
-            </div>
-
-            <div id="day2">
-                <h2>DAY 02</h2>
-                <div class="memory-grid"></div>
-            </div>
-
-            <div id="day3">
-                <h2>DAY 03</h2>
-                <div class="memory-grid"></div>
-            </div>
-
-            <div id="day4">
-                <h2>DAY 04</h2>
-                <div class="memory-grid"></div>
-            </div>
-
-            <div id="day5">
-                <h2>DAY 05</h2>
-                <div class="memory-grid"></div>
-            </div>
-
-            <div id="day6">
-                <h2>DAY 06</h2>
-                <div class="memory-grid"></div>
+            <div class="memory-grid">
+                Loading memories...
             </div>
 
         </section>
 
-        <section class="upload-section" id="adminPanel">
+        <section id="videos" class="gallery-section">
 
-            <h2>ADMIN ACCESS</h2>
+            <h2>Videos</h2>
 
-            <p>Admin-only file deletion controls.</p>
+            <div class="memory-grid">
+                Loading memories...
+            </div>
 
-            <input
-                type="password"
-                id="adminPassword"
-                placeholder="Enter admin password"
-            >
+        </section>
 
-            <button type="button" id="adminUnlock">
-                UNLOCK ADMIN CONTROLS
-            </button>
+        <section id="portraits" class="gallery-section">
 
-            <p id="adminMessage"></p>
+            <h2>Portraits</h2>
+
+            <div class="memory-grid">
+                Loading memories...
+            </div>
+
+        </section>
+
+        <section id="day1" class="gallery-section">
+
+            <h2>Day 01</h2>
+
+            <div class="memory-grid">
+                Loading memories...
+            </div>
+
+        </section>
+
+        <section id="day2" class="gallery-section">
+
+            <h2>Day 02</h2>
+
+            <div class="memory-grid">
+                Loading memories...
+            </div>
+
+        </section>
+
+        <section id="day3" class="gallery-section">
+
+            <h2>Day 03</h2>
+
+            <div class="memory-grid">
+                Loading memories...
+            </div>
+
+        </section>
+
+        <section id="day4" class="gallery-section">
+
+            <h2>Day 04</h2>
+
+            <div class="memory-grid">
+                Loading memories...
+            </div>
+
+        </section>
+
+        <section id="day5" class="gallery-section">
+
+            <h2>Day 05</h2>
+
+            <div class="memory-grid">
+                Loading memories...
+            </div>
+
+        </section>
+
+        <section id="day6" class="gallery-section">
+
+            <h2>Day 06</h2>
+
+            <div class="memory-grid">
+                Loading memories...
+            </div>
 
         </section>
 
     </main>
 
     <footer>
-        AHMEDABAD DIARIES 2028
-        <p>Our Memories. Our Story.</p>
+
+        <p>AHMEDABAD DIARIES 2028</p>
+
+        <p>Made with memories, for memories.</p>
+
     </footer>
 
     <script src="js/app.js"></script>
